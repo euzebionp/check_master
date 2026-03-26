@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vistoria Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main id="app">
+        
+        <!-- View: Login -->
+        <section id="view-login" class="view active centered-view">
+            <div class="neu-card text-center" style="width: 100%; max-width: 400px;">
+                <h1 class="primary-text" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Vistoria Pro</h1>
+                <p class="subtitle" style="margin-bottom: 2rem;">Acesso ao Sistema</p>
+                
+                <div class="neu-input-group m-t">
+                    <input type="text" id="login-cpf" class="neu-input" placeholder="CPF do Usuário (ex: admin ou motorista)">
+                </div>
+                <div class="neu-input-group">
+                    <input type="password" id="login-senha" class="neu-input" placeholder="Senha">
+                </div>
+                <button class="neu-btn neu-btn-block primary-btn m-t" onclick="app.login()">Entrar</button>
+                
+                <p class="subtitle m-t text-center" style="font-size: 0.8rem;">
+                    Dica MVP: user "admin" / senha "123"<br>
+                    user "motorista" / senha "123"
+                </p>
+            </div>
+        </section>
+
+        <!-- View: Admin Dashboard (Master Mode) -->
+        <section id="view-admin" class="view">
+            <header class="neu-card header-card">
+                <div>
+                    <h1 class="primary-text">Painel Master</h1>
+                    <p class="subtitle">Gestão de Base</p>
+                </div>
+                <button class="icon-btn text-danger neu-btn" onclick="app.logout()"><span class="material-icons-round">logout</span></button>
+            </header>
+
+            <div class="admin-tabs m-t flex-between">
+                <button class="neu-btn admin-tab active" data-tab="tab-motoristas">Motoristas</button>
+                <button class="neu-btn admin-tab" data-tab="tab-veiculos">Veículos</button>
+                <button class="neu-btn admin-tab" data-tab="tab-relatorios">Relatórios</button>
+            </div>
+
+            <!-- Tab: Motoristas -->
+            <div id="tab-motoristas" class="admin-content active m-t">
+                <div class="neu-card">
+                    <h3>Novo Motorista</h3>
+                    <div class="dense-form m-t">
+                        <input type="text" id="form-mot-nome" class="neu-input" placeholder="Nome Completo">
+                        <input type="text" id="form-mot-cpf" class="neu-input" placeholder="CPF (11 dígitos)">
+                        <input type="text" id="form-mot-cnh" class="neu-input" placeholder="CNH">
+                        <select id="form-mot-cat" class="neu-input">
+                            <option value="B">Cat. B</option>
+                            <option value="C">Cat. C</option>
+                            <option value="D">Cat. D</option>
+                            <option value="E">Cat. E</option>
+                        </select>
+                        <button class="neu-btn primary-text neu-btn-block" onclick="app.addMotorista()"><span class="material-icons-round">add</span> Adicionar</button>
+                    </div>
+                </div>
+                <div class="neu-card">
+                    <div class="flex-between">
+                        <h3>Motoristas Cadastrados</h3>
+                        <button class="icon-btn neu-btn primary-text" onclick="window.print()" title="Imprimir Lista"><span class="material-icons-round">print</span></button>
+                    </div>
+                    <ul id="list-motoristas" class="history-list"></ul>
+                </div>
+            </div>
+
+            <!-- Tab: Veículos -->
+            <div id="tab-veiculos" class="admin-content m-t hidden">
+                <div class="neu-card">
+                    <h3>Novo Veículo</h3>
+                    <div class="dense-form m-t">
+                        <input type="text" id="form-vei-placa" class="neu-input" placeholder="Placa">
+                        <input type="text" id="form-vei-frota" class="neu-input" placeholder="Número da Frota">
+                        <input type="text" id="form-vei-marca" class="neu-input" placeholder="Marca/Modelo">
+                        <select id="form-vei-tipo" class="neu-input">
+                            <option value="Leve">Veículo Leve</option>
+                            <option value="Pesado">Veículo Pesado</option>
+                        </select>
+                        <button class="neu-btn primary-text neu-btn-block" onclick="app.addVeiculo()"><span class="material-icons-round">add</span> Adicionar</button>
+                    </div>
+                </div>
+                <div class="neu-card">
+                    <div class="flex-between">
+                        <h3>Veículos Cadastrados</h3>
+                        <button class="icon-btn neu-btn primary-text" onclick="window.print()" title="Imprimir Lista"><span class="material-icons-round">print</span></button>
+                    </div>
+                    <ul id="list-veiculos" class="history-list"></ul>
+                </div>
+            </div>
+
+            <!-- Tab: Relatórios -->
+            <div id="tab-relatorios" class="admin-content m-t hidden">
+                <div class="neu-card">
+                    <h3>Relatório Global</h3>
+                    <ul id="list-relatorios" class="history-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Driver Dashboard -->
+        <section id="view-dashboard" class="view">
+            <header class="neu-card header-card">
+                <div>
+                    <p class="subtitle">Bem-vindo(a),</p>
+                    <h1 id="driver-name-display">Motorista</h1>
+                </div>
+                <button class="icon-btn text-danger neu-btn" onclick="app.logout()"><span class="material-icons-round">logout</span></button>
+            </header>
+
+            <div class="action-area">
+                <button id="btn-new-inspection" class="neu-btn primary-btn pulse-glow" onclick="app.startInspection()">
+                    <span class="material-icons-round" style="font-size: 3rem;">add_circle</span>
+                    <br>
+                    <span>Nova Vistoria</span>
+                </button>
+            </div>
+
+            <div class="recent-list neu-card">
+                <h3>Minhas Últimas Vistorias</h3>
+                <ul id="recent-inspections" class="history-list"></ul>
+            </div>
+        </section>
+
+        <!-- View: Inspection Stepper -->
+        <section id="view-inspection" class="view">
+            <header class="neu-card sticky-header">
+                <div class="flex-between">
+                    <button class="icon-btn back-to-dash neu-btn" onclick="app.switchView('view-dashboard')"><span class="material-icons-round">arrow_back</span></button>
+                    <h2>Checklist</h2>
+                    <span id="step-indicator">1/3</span>
+                </div>
+            </header>
+
+            <div class="stepper-content">
+                <!-- Step 1: Identificação -->
+                <div class="step" id="step-1">
+                    <h3 class="step-title">Buscar Veículo</h3>
+                    <div class="neu-input-group">
+                        <label>Placa ou Frota</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="vehicle-search-input" class="neu-input" placeholder="Ex: ABC-1234 ou F-001" style="text-transform: uppercase;">
+                            <button class="neu-btn primary-text" onclick="app.searchVehicle()"><span class="material-icons-round">search</span></button>
+                        </div>
+                    </div>
+                    
+                    <div id="vehicle-found-card" class="neu-card hidden m-t" style="padding: 1rem;">
+                        <span class="success-text block" style="margin-bottom: 0.5rem; display:block;"><span class="material-icons-round" style="font-size:1rem;vertical-align:middle;">check_circle</span> Veículo Encontrado</span>
+                        <h3 id="found-placa" class="primary-text" style="font-size: 1.5rem;"></h3>
+                        <p class="subtitle m-t">Frota: <span id="found-frota" style="color:var(--text-primary);font-weight:600;"></span></p>
+                        <p class="subtitle">Marca: <span id="found-marca" style="color:var(--text-primary);font-weight:600;"></span></p>
+                        <p class="subtitle">Tipo: <span id="found-tipo" style="color:var(--text-primary);font-weight:600;"></span></p>
+                    </div>
+                    
+                    <div id="vehicle-error" class="danger-text text-center m-t hidden" style="font-size: 0.9rem;">
+                        Veículo não cadastrado no sistema. Contate o administrador.
+                    </div>
+
+                    <button id="btn-step1-next" class="neu-btn neu-btn-block next-step primary-text m-t hidden" onclick="app.nextStep()">
+                        Próximo <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+
+                <!-- Step 2: Itens do Checklist -->
+                <div class="step hidden" id="step-2">
+                    <div class="flex-between">
+                        <h3 class="step-title">Inspeção (<span id="tipo-veiculo-display"></span>)</h3>
+                    </div>
+                    
+                    <div id="checklist-container">
+                        <!-- Itens renderizados no JS -->
+                    </div>
+                    
+                    <div id="validation-error" class="danger-text text-center m-t hidden" style="font-size: 0.9rem;">
+                        Você precisa responder (Conforme/Falha) TODOS os itens. Para itens com Falha, anexe obrigatóriamente foto e observação.
+                    </div>
+
+                    <div class="flex-between m-t">
+                        <button class="neu-btn prev-step" onclick="app.prevStep()">Voltar</button>
+                        <button class="neu-btn next-step primary-text" onclick="app.nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Assinatura -->
+                <div class="step hidden" id="step-3">
+                    <h3 class="step-title">Assinatura Digital</h3>
+                    <p class="subtitle text-center">Declaro que a vistoria acima é verdadeira.</p>
+                    <div class="signature-pad-container neu-inner m-t">
+                        <canvas id="signature-pad"></canvas>
+                    </div>
+                    <div class="flex-between m-t">
+                        <button class="neu-btn icon-btn" onclick="app.clearSignature()"><span class="material-icons-round">delete_outline</span></button>
+                        <button class="neu-btn save-inspection primary-text" onclick="app.finishInspection()"><span class="material-icons-round">check_circle</span> Concluir</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: History (Driver) -->
+        <section id="view-history" class="view">
+             <header class="neu-card sticky-header">
+                <h2>Meu Histórico</h2>
+            </header>
+            
+            <div class="history-content">
+                <div class="flex-between m-t">
+                    <button class="neu-btn next-step primary-text" onclick="app.syncData()">
+                        <span class="material-icons-round">cloud_sync</span> Sincronizar Tudo
+                    </button>
+                </div>
+                <div class="m-t">
+                    <ul id="full-history-list" class="history-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Relatório Detalhado -->
+        <section id="view-report-detail" class="view">
+            <header class="neu-card sticky-header">
+                <div class="flex-between">
+                    <button class="icon-btn back-to-dash neu-btn" onclick="app.closeReport()"><span class="material-icons-round">arrow_back</span></button>
+                    <h2>Relatório Completo</h2>
+                    <button class="icon-btn neu-btn primary-text" onclick="window.print()" title="Imprimir Relatório"><span class="material-icons-round">print</span></button>
+                </div>
+            </header>
+            <div id="report-content" class="stepper-content m-t" style="padding-bottom: 2rem;">
+                <!-- Preenchido dinamicamente via JS -->
+            </div>
+        </section>
+
+        <!-- Bottom Nav (Driver only) -->
+        <nav class="bottom-nav neu-convex hidden" id="bottom-nav">
+            <button class="nav-item active" data-target="view-dashboard" onclick="app.switchView('view-dashboard'); app.updateNav(this)">
+                <span class="material-icons-round">home</span><span>Início</span>
+            </button>
+            <button class="nav-item primary-nav" id="nav-btn-new" onclick="app.startInspection()">
+                <div class="fab-wrapper neu-btn primary-btn pulse-glow"><span class="material-icons-round">add</span></div>
+            </button>
+            <button class="nav-item" data-target="view-history" onclick="app.switchView('view-history'); app.updateNav(this)">
+                <span class="material-icons-round">history</span><span>Histórico</span>
+            </button>
+        </nav>
+
+        <div id="toast" class="neu-card hidden"></div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
