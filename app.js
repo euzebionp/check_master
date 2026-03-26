@@ -1,6 +1,6 @@
 // Vistoria Pro - Main App Logic + SUPABASE BACKEND
-const SUPABASE_URL = 'https://SUA_URL_AQUI.supabase.co'; // <--- INSIRA SUA URL DO SUPABASE AQUI
-const SUPABASE_KEY = 'SUA_CHAVE_AQUI'; // <--- INSIRA SUA CHAVE ANON/PUBLIC AQUI
+const SUPABASE_URL = 'https://kaqmzaycpdehzjxatxlc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZHhSOyUI5y2NdjmmYEFBBQ_WpzQysDB';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const checklistsConfig = {
